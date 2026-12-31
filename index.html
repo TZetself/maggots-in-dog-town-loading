@@ -188,16 +188,24 @@
     }
 
     @keyframes ballBounce {
-        0%, 100% {
-            transform: translateY(0);
-            animation-timing-function: ease-out;
-        }
-
-        50% {
-            transform: translateY(-150px);
-            animation-timing-function: ease-in;
-        }
+    0%, 100% {
+        transform: translateY(0) scale(1.3, 0.7);
     }
+
+    10% {
+        transform: translateY(-35px) scale(0.85, 1.15);
+        animation-timing-function: ease-out;
+    }
+
+    50% {
+        transform: translateY(-150px) scale(1, 1);
+        animation-timing-function: ease-in;
+    }
+
+    90% {
+        transform: translateY(-35px) scale(0.85, 1.15);
+    }
+}
 </style>
 
 <img src="bounce.png" id="bouncing-ball">
