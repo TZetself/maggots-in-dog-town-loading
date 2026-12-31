@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maggots in Dog Town</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+        }
+
+        /* Main background image */
+        body {
+            background-image: url("background.webp");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Bouncing GIF settings */
+        .bouncing-gif {
+            position: absolute;
+            height: auto;
+            pointer-events: none;
+        }
+
+        #gif1 {
+            width: 150px;
+        }
+
+        #gif2 {
+            width: 150px;
+        }
+
+        #gif3 {
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="gif1.gif" id="gif1" class="bouncing-gif">
+    <img src="gif2.gif" id="gif2" class="bouncing-gif">
+    <img src="gif3.gif" id="gif3" class="bouncing-gif">
+
+    <script>
+        var gifs = [
+            { id: "gif1", speedX: 2, speedY: 2 },
+            { id: "gif2", speedX: -3, speedY: 2 },
+            { id: "gif3", speedX: 2, speedY: -3 }
+        ];
+
+        window.onload = function() {
+
+            gifs.forEach(function(gif) {
+                gif.element = document.getElementById(gif.id);
+
+                gif.x = Math.random() * Math.max(0,
+                    window.innerWidth - gif.element.offsetWidth);
+
+                gif.y = Math.random() * Math.max(0,
+                    window.innerHeight - gif.element.offsetHeight);
+            });
+
+            function animate() {
+
+                gifs.forEach(function(gif) {
+
+                    gif.x += gif.speedX;
+                    gif.y += gif.speedY;
+
+                    var maxX = Math.max(0,
+                        window.innerWidth - gif.element.offsetWidth);
+
+                    var maxY = Math.max(0,
+                        window.innerHeight - gif.element.offsetHeight);
+
+                    if (gif.x >= maxX) {
+                        gif.x = maxX;
+                        gif.speedX = -Math.abs(gif.speedX);
+                    }
+
+                    if (gif.x <= 0) {
+                        gif.x = 0;
+                        gif.speedX = Math.abs(gif.speedX);
+                    }
+
+                    if (gif.y >= maxY) {
+                        gif.y = maxY;
+                        gif.speedY = -Math.abs(gif.speedY);
+                    }
+
+                    if (gif.y <= 0) {
+                        gif.y = 0;
+                        gif.speedY = Math.abs(gif.speedY);
+                    }
+
+                    gif.element.style.left = gif.x + "px";
+                    gif.element.style.top = gif.y + "px";
+
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        };
+    </script>
+
+</body>
+</html>
