@@ -114,5 +114,66 @@
         };
     </script>
 
+<script>
+    // Loading screen music playlist
+    var playlist = [
+    "song1.mp3",
+    "song2.mp3",
+    "song3.mp3",
+    "song4.mp3",
+    "song5.mp3",
+    "song6.mp3",
+    "song7.mp3"
+    ];
+
+    // Shuffle the playlist
+    for (var i = playlist.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = playlist[i];
+        playlist[i] = playlist[j];
+        playlist[j] = temp;
+    }
+
+    var currentSong = 0;
+    var music = new Audio();
+
+    // Music volume (0.0 to 1.0)
+    music.volume = 0.25;
+
+    // Play the current song
+    function playSong() {
+        music.src = playlist[currentSong];
+        var playback = music.play();
+
+        if (playback && playback.catch) {
+            playback.catch(function() {
+                console.log("Music autoplay blocked.");
+            });
+        }
+    }
+
+    // Move onto the next song when one finishes
+    music.addEventListener("ended", function() {
+        currentSong++;
+
+        // Loop back to the first song
+        if (currentSong >= playlist.length) {
+            currentSong = 0;
+        }
+
+        playSong();
+    });
+
+    // Allow playback after a click if autoplay is blocked
+    document.addEventListener("click", function() {
+        if (music.paused) {
+            music.play();
+        }
+    });
+
+    // Start playing music
+    playSong();
+</script>
+
 </body>
 </html>
