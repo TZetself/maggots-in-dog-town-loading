@@ -175,5 +175,32 @@
     playSong();
 </script>
 
+<style>
+    #bouncing-ball {
+        position: absolute;
+        left: 30%;
+        bottom: 2%;
+        width: 150px;
+        height: auto;
+        pointer-events: none;
+        z-index: 5;
+        animation: ballBounce 1.2s infinite;
+    }
+
+    @keyframes ballBounce {
+        0%, 100% {
+            transform: translateY(0);
+            animation-timing-function: ease-out;
+        }
+
+        50% {
+            transform: translateY(-150px);
+            animation-timing-function: ease-in;
+        }
+    }
+</style>
+
+<img src="bounce.png" id="bouncing-ball">
+
 </body>
 </html>
